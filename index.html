@@ -46,10 +46,11 @@ header .tel{display:none;color:var(--green);font-weight:600;font-size:1.15rem;te
 .hero .w{display:grid;gap:36px}
 .hero p.sub{color:var(--slate);margin:16px 0 28px;font-size:1.125rem}
 .hero .hours{font-size:.95rem;color:var(--slate);margin-top:14px}
-.hero img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero .w > img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+#quote-form{scroll-margin-top:16px;scroll-margin-bottom:88px}
 .trust{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:.95rem;font-weight:600}
 .trust .logos{display:flex;gap:16px;align-items:center}
-.trust .logos img{flex:none;max-width:none;object-fit:contain}.trust .logos img[alt=IICRC]{height:40px}.trust .dye img{height:15px}.trust .dye{flex:none;background:var(--ink);padding:6px 10px;border-radius:6px}
+.trust .logos img{flex:none;max-width:none;object-fit:contain;border-radius:0}.trust .logos img[alt=IICRC]{height:40px}.trust .dye img{height:15px}.trust .dye{flex:none;background:var(--ink);padding:6px 10px;border-radius:6px}
 .services{display:grid;gap:24px}
 .card{background:#fff;border:1px solid var(--sand);border-radius:12px;overflow:hidden}
 picture{display:block}
@@ -70,6 +71,19 @@ blockquote p{font-size:1.02rem}
 cite{display:block;margin-top:12px;font-style:normal;color:var(--slate);font-size:.9rem}
 .cta{text-align:center}
 .cta .lead{margin:0 auto 28px}
+.hero-ctas,.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta-row{justify-content:center}
+.quote-form{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:24px;max-width:640px;position:relative}
+.quote-form .grid{display:grid;gap:16px}
+.quote-form label,.quote-form legend{display:block;font-weight:600;margin-bottom:6px}
+.quote-form input[type=text],.quote-form input[type=tel],.quote-form input[type=email]{width:100%;padding:12px 14px;border:1px solid var(--sand);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.quote-form fieldset{border:0;padding:0;margin:0}
+.quote-form .choices{display:grid;gap:8px}
+.quote-form .choices label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:0}
+.quote-form .choices input{margin-top:4px;flex:none}
+.quote-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.quote-form .note{color:var(--slate);font-size:.95rem;margin-top:12px}
+.quote-form button.btn{cursor:pointer}
 footer{background:var(--green);color:#fff;padding:40px 0;font-size:.95rem}
 footer a{color:#fff}a[href^="tel:"]:not(.btn){font-weight:600}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;justify-content:center;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -81,6 +95,8 @@ footer a{color:#fff}a[href^="tel:"]:not(.btn){font-weight:600}
  .services{grid-template-columns:repeat(3,1fr)}
  .about{grid-template-columns:1fr 1fr;gap:64px}
  .quotes{grid-template-columns:repeat(3,1fr)}
+ .quote-form{padding:32px}
+ .quote-form .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -102,7 +118,10 @@ footer a{color:#fff}a[href^="tel:"]:not(.btn){font-weight:600}
   <p class="eyebrow">Yakima County, WA</p>
   <h1>Carpet and upholstery cleaning you can trust</h1>
   <p class="sub">Locally owned and operated by James and Renee Hughes, and lead tech Joel Nateras. IICRC certified. We service residential and commercial.</p>
-  <a class="btn btn-primary" href="tel:+15098338257"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call 509-833-8257</a>
+  <div class="hero-ctas">
+   <a class="btn btn-primary" href="tel:+15098338257"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call 509-833-8257</a>
+   <a class="btn btn-secondary" href="#quote-form">Request a quote</a>
+  </div>
   <p class="hours">Call 509-833-8257 for a free estimate. Mon to Fri, 8:30 AM to 5:00 PM.</p>
   <ul class="trust">
    <li>Locally owned</li><li>In business since 2008</li><li>150+ customer reviews</li>
@@ -149,10 +168,55 @@ footer a{color:#fff}a[href^="tel:"]:not(.btn){font-weight:600}
  </div>
 </div></section>
 
-<section class="cta"><div class="w">
+<section id="quote-form"><div class="w">
+ <h2>Request a free quote</h2>
+ <p class="lead">Tell us what you need cleaned or repaired. We will follow up using your preferred response method.</p>
+ <form class="quote-form" name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you/">
+  <input type="hidden" name="form-name" value="quote-request">
+  <input type="hidden" name="lead_source" value="Homepage (Daytime)">
+  <p class="hp"><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="grid">
+   <div class="pair">
+    <div><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
+    <div><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+   </div>
+   <div><label for="address">Address</label><input id="address" name="address" type="text" required autocomplete="street-address"></div>
+   <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+   <fieldset>
+    <legend>Which service(s) are you looking for?</legend>
+    <div class="choices">
+     <label><input type="checkbox" name="services" value="Carpet Cleaning"> Carpet Cleaning</label>
+     <label><input type="checkbox" name="services" value="Upholstery Cleaning"> Upholstery Cleaning</label>
+     <label><input type="checkbox" name="services" value="Carpet Repair &amp; Stretching"> Carpet Repair &amp; Stretching</label>
+     <label><input type="checkbox" name="services" value="Carpet Dyeing"> Carpet Dyeing</label>
+     <label><input type="checkbox" name="services" value="Area Rug Cleaning"> Area Rug Cleaning</label>
+     <label><input type="checkbox" name="services" value="Tile &amp; Grout Cleaning"> Tile &amp; Grout Cleaning</label>
+     <label><input type="checkbox" name="services" value="Other"> Other</label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend>Preferred response method</legend>
+    <div class="choices">
+     <label><input type="radio" name="preferred_response" value="Call" required> Call</label>
+     <label><input type="radio" name="preferred_response" value="Text"> Text</label>
+     <label><input type="radio" name="preferred_response" value="Email"> Email</label>
+    </div>
+   </fieldset>
+   <div>
+    <button class="btn btn-primary" type="submit">Request a quote</button>
+    <p class="note">We will get back to you within the next business day.</p>
+   </div>
+  </div>
+ </form>
+</div></section>
+
+<section class="cta mist"><div class="w">
  <h2>Ready for cleaner carpets?</h2>
  <p class="lead">Serving Yakima and surrounding Yakima County since 2008. Call 509-833-8257 for a free estimate, Mon to Fri, 8:30 AM to 5:00 PM.</p>
- <a class="btn btn-primary" href="tel:+15098338257"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call 509-833-8257</a>
+ <div class="cta-row">
+  <a class="btn btn-primary" href="tel:+15098338257"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call 509-833-8257</a>
+  <a class="btn btn-secondary" href="#quote-form">Request a quote</a>
+ </div>
 </div></section>
 
 <footer><div class="w">
