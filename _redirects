@@ -11,3 +11,7 @@
 /blog-feed                          /             301
 /blog-feed.xml                      /             301
 /BRAND.md                           /             301!
+
+# Quote form pages (directory indexes also serve these with a trailing slash)
+/request-quote                      /request-quote/  301
+/thank-you                          /thank-you/      301
