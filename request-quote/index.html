@@ -39,14 +39,12 @@ p{margin:0}
 .btn-secondary:hover{background:var(--cream)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header{background:#fff;border-bottom:1px solid var(--sand)}
-header .w{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:16px}
+header .w{display:flex;align-items:center;padding-top:18px;padding-bottom:18px}
 header img{width:270px}
-header .quote-link{display:none}
 .hero{padding:40px 0 64px;background:#fff}
 .hero .w{display:grid;gap:36px}
-.hero p.sub{color:var(--slate);margin:16px 0 28px;font-size:1.125rem}
-.hero .hours{font-size:.95rem;color:var(--slate);margin-top:14px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero p.sub{color:var(--slate);margin:16px 0 20px;font-size:1.125rem}
+.hero .hours{font-size:.95rem;color:var(--slate);margin-top:0}
 .trust{list-style:none;padding:0;margin:32px 0 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:.95rem;font-weight:600}
 .trust .logos{display:flex;gap:16px;align-items:center}
 .trust .logos img{flex:none;max-width:none;object-fit:contain}.trust .logos img[alt=IICRC]{height:40px}.trust .dye img{height:15px}.trust .dye{flex:none;background:var(--ink);padding:6px 10px;border-radius:6px}
@@ -70,7 +68,7 @@ blockquote p{font-size:1.02rem}
 cite{display:block;margin-top:12px;font-style:normal;color:var(--slate);font-size:.9rem}
 .cta{text-align:center}
 .cta .lead{margin:0 auto 28px}
-#quote-form{scroll-margin-top:16px;scroll-margin-bottom:88px}
+#quote-form{scroll-margin-top:128px;scroll-margin-bottom:88px}
 .quote-form{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:24px;position:relative}
 .quote-form .grid{display:grid;gap:16px}
 .quote-form label,.quote-form legend{display:block;font-weight:600;margin-bottom:6px}
@@ -88,8 +86,9 @@ footer a{color:#fff}
 @media(min-width:760px){
  body{padding-bottom:0}.sticky{display:none}
  section{padding:104px 0}h1{font-size:3.25rem}h2{font-size:2.25rem}
- header img{width:320px}header .quote-link{display:inline-flex}
+ header img{width:320px}
  .hero{padding:72px 0 104px}.hero .w{grid-template-columns:1.05fr 1fr;align-items:start;gap:56px}
+ #quote-form{scroll-margin-top:200px}
  .services{grid-template-columns:repeat(3,1fr)}
  .about{grid-template-columns:1fr 1fr;gap:64px}
  .quotes{grid-template-columns:repeat(3,1fr)}
@@ -108,7 +107,6 @@ footer a{color:#fff}
 <!-- End Google Tag Manager (noscript) -->
 <header><div class="w">
  <img src="/assets/raindrop-logo-300.webp" srcset="/assets/raindrop-logo-300.webp 1x, /assets/raindrop-logo-600.webp 2x" width="300" height="69" alt="Raindrop Cleaning LLC: A clean you can trust!">
- <a class="btn btn-primary quote-link" href="#quote-form">Request a quote</a>
 </div></header>
 
 <section class="hero"><div class="w">
@@ -116,9 +114,6 @@ footer a{color:#fff}
   <p class="eyebrow">Yakima County, WA</p>
   <h1>Carpet and upholstery cleaning you can trust</h1>
   <p class="sub">Locally owned and operated by James and Renee Hughes, and lead tech Joel Nateras. IICRC certified. We service residential and commercial.</p>
-  <div class="hero-ctas">
-   <a class="btn btn-primary" href="#quote-form">Request a quote</a>
-  </div>
   <p class="hours">Send the form for a free estimate. We reply during business hours, Mon to Fri, 8:30 AM to 5:00 PM.</p>
   <ul class="trust">
    <li>Locally owned</li><li>In business since 2008</li><li>150+ customer reviews</li>
